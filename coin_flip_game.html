@@ -1,39 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coin-Flip-Game</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coin Flip Game</title>
 </head>
 <body>
-    <h1>Coin-Flip-Game</h1>
-    <h2>Guess one</h2>
-    <button onclick="
-    let number = Math.random();
-    let outcome = '';
-    if(number>=0 && number <0.5){
-       outcome = 'head';
-    }else if(number>=0.5 && number<1){
-        outcome = 'Tail';
-    }
-    let result = '';
-    result = outcome === 'head' ? 'Win' : 'lose';
-    alert(`Your guess is Head, which means you ${result}. Outcome is ${outcome}.`);
-    ">Head</button>
-    <button onclick="
-      number = Math.random();
-     outcome = '';
-    if(number>=0 && number <0.5){
-       outcome = 'head';
-    }else if(number>=0.5 && number<1){
-        outcome = 'Tail';
-    }
-     result = '';
-    result = outcome === 'Tail' ? 'Win' : 'lose';
-       alert(`Your guess is Tail, which means you ${result}. Outcome is ${outcome}.`)";
-    >Tail</button>
+    <h1>Coin Flip Game</h1>
+    <h2>Guess the outcome</h2>
+    <button type="button" data-guess="heads">Heads</button>
+    <button type="button" data-guess="tails">Tails</button>
+    <p id="result" role="status"></p>
+
     <script>
-       
+        const result = document.querySelector('#result');
+
+        for (const button of document.querySelectorAll('[data-guess]')) {
+            button.addEventListener('click', () => {
+                const guess = button.dataset.guess;
+                const outcome = Math.random() < 0.5 ? 'heads' : 'tails';
+                const message = guess === outcome ? 'You win!' : 'You lose.';
+                result.textContent = `You guessed ${guess}. The coin landed on ${outcome}. ${message}`;
+            });
+        }
     </script>
 </body>
 </html>
